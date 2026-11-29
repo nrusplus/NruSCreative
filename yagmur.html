@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şakayık Büyütme & Mistik Kart Oyunları</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        dustyPink: '#F4C2C2',
+                        lightPink: '#FFB6C1',
+                        matcha: {
+                            100: '#E8F5E9',
+                            300: '#A5D6A7',
+                            400: '#81C784',
+                            500: '#66BB6A',
+                            800: '#2E7D32',
+                        },
+                        bordeaux: '#800020',
+                        cherry: '#D2042D',
+                        chestnut: {
+                            800: '#4A2C2A',
+                            900: '#2C1A1D',
+                        }
+                    },
+                    fontFamily: {
+                        cormorant: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kayan Tarot Kartı Animasyonu */
+        @keyframes floatTarot {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+        .animate-tarot {
+            animation: floatTarot 4s ease-in-out infinite;
+        }
+
+        /* Çiçek Yaprak Dökümü Animasyonları */
+        @keyframes petalFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(60px) rotate(45deg); opacity: 1; }
+        }
+        .animate-petal {
+            animation: petalFall 1.5s forwards ease-out;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #2C1A1D; }
+        ::-webkit-scrollbar-thumb { background: #F4C2C2; border-radius: 3px; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-white to-pink-50 text-slate-800 min-h-screen flex flex-col font-sans relative overflow-x-hidden selection:bg-lightPink selection:text-bordeaux">
+
+    <!-- En Arka Desen Katmanı -->
+    <div class="fixed inset-0 pointer-events-none opacity-40 z-0 bg-[radial-gradient(#F4C2C2_1px,transparent_1px)] [background-size:24px_24px]"></div>
+
+    <!-- Ekran Kararma Geçiş Katmanı -->
+    <div id="screen-overlay" class="fixed inset-0 bg-black z-40 opacity-0 pointer-events-none transition-opacity duration-1000"></div>
+
+    <!-- Header / Üst Bar -->
+    <header class="relative z-10 w-full max-w-2xl mx-auto p-4 flex justify-between items-center border-b border-dustyPink/30 bg-white/70 backdrop-blur-md rounded-b-2xl shadow-sm">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-full bg-cherry/10 flex items-center justify-center text-cherry">
+                <i class="fa-solid fa-seedling text-lg"></i>
+            </div>
+            <h1 class="font-cormorant text-2xl font-bold text-bordeaux tracking-wide">Şakayık Bahçesi</h1>
+        </div>
+       
+            
+        </button>
+    </header>
+
+    <!-- ANA İÇERİK KONTEYNERİ -->
+    <main class="relative z-10 flex-1 max-w-2xl w-full mx-auto p-4 flex flex-col justify-center items-center">
+        
+        <!-- 1. MOD: ŞAKAYIK BÜYÜTME GÖRÜNÜMÜ -->
+        <div id="growing-game-view" class="w-full flex flex-col items-center">
+            
+            <!-- Bilgi Kartı -->
+            <div class="w-full bg-chestnut-900/90 text-white p-4 rounded-2xl shadow-xl mb-4 border border-dustyPink/20 text-center relative overflow-hidden backdrop-blur-md">
+                <div class="absolute -right-4 -bottom-4 opacity-10 text-dustyPink text-8xl">
+                    <i class="fa-solid fa-spa"></i>
+                </div>
+                <span id="stage-badge" class="px-3 py-1 bg-matcha-500/20 text-matcha-300 text-xs font-medium rounded-full inline-block mb-1 border border-matcha-400/30">
+                    Aşama 1: Filiz Tohum
+                </span>
+                <h2 id="stage-title" class="font-cormorant text-2xl font-bold text-dustyPink">Şakayığınızı Sulayın</h2>
+                <p id="stage-desc" class="text-xs text-slate-300 mt-1 max-w-md mx-auto">
+                    Çiçeğinizi büyütmek için bakım yapın. Bakım hakları kazanmak için çocuk gelişimi sorularını yanıtlayın!
+                </p>
+
+                <!-- İlerleme Çubuğu -->
+                <div class="w-full bg-chestnut-800 h-3 rounded-full mt-4 p-0.5 border border-dustyPink/30 overflow-hidden">
+                    <div id="progress-bar" class="bg-gradient-to-r from-matcha-400 via-lightPink to-cherry h-full rounded-full transition-all duration-500" style="width: 15%;"></div>
+                </div>
+            </div>
+
+            <!-- ÇİÇEK GÖRSEL ALANI (KESTANE RENGİ ARKA PLAN) -->
+            <div class="relative w-full h-80 bg-gradient-to-b from-chestnut-900 to-chestnut-800 rounded-3xl border-4 border-dustyPink/40 shadow-2xl flex items-center justify-center overflow-hidden my-2">
+                
+                <!-- Efekt Katmanı -->
+                <div id="effect-layer" class="absolute inset-0 pointer-events-none flex items-center justify-center z-20"></div>
+
+                <!-- Saksı ve Çiçek Gövdesi -->
+                <div class="relative flex flex-col items-center justify-end h-full pb-8 z-10">
+                    
+                    <!-- Çiçek Görseli (Değişken) -->
+                    <div id="plant-graphic" class="transition-all duration-700 transform flex flex-col items-center justify-center mb-2">
+                        <!-- JS ile güncellenecektir -->
+                    </div>
+
+                    <!-- Saksı -->
+                    <div class="w-28 h-20 bg-gradient-to-b from-bordeaux to-chestnut-900 rounded-b-3xl rounded-t-lg border-2 border-dustyPink/50 shadow-2xl flex flex-col items-center justify-center relative">
+                        <div class="w-32 h-3 bg-dustyPink/30 rounded-full absolute -top-2 border border-dustyPink/40"></div>
+                        <i class="fa-solid fa-leaf text-dustyPink/30 text-xl"></i>
+                    </div>
+                </div>
+
+                <!-- DÜŞEN YAPRAKLAR ALANI (En Son Aşama) -->
+                <div id="fallen-leaves-container" class="hidden absolute bottom-4 inset-x-0 flex justify-around px-8 z-30">
+                    <button onclick="collectLeaf(1)" id="leaf-1" class="cursor-pointer group flex flex-col items-center hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf text-cherry text-3xl filter drop-shadow-[0_0_8px_rgba(210,4,45,0.8)] animate-bounce"></i>
+                        <span class="text-[10px] text-dustyPink bg-chestnut-900/90 px-2 py-0.5 rounded-full border border-dustyPink/40 mt-1">1. Yaprak</span>
+                    </button>
+                    <button onclick="collectLeaf(2)" id="leaf-2" class="cursor-pointer group flex flex-col items-center hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf text-cherry text-3xl filter drop-shadow-[0_0_8px_rgba(210,4,45,0.8)] animate-bounce [animation-delay:0.2s]"></i>
+                        <span class="text-[10px] text-dustyPink bg-chestnut-900/90 px-2 py-0.5 rounded-full border border-dustyPink/40 mt-1">2. Yaprak</span>
+                    </button>
+                    <button onclick="collectLeaf(3)" id="leaf-3" class="cursor-pointer group flex flex-col items-center hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-leaf text-cherry text-3xl filter drop-shadow-[0_0_8px_rgba(210,4,45,0.8)] animate-bounce [animation-delay:0.4s]"></i>
+                        <span class="text-[10px] text-dustyPink bg-chestnut-900/90 px-2 py-0.5 rounded-full border border-dustyPink/40 mt-1">3. Yaprak</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- BAKIM BUTONLARI -->
+            <div id="action-buttons" class="grid grid-cols-3 gap-3 w-full mt-3">
+                <button onclick="openQuestionModal('water')" class="flex flex-col items-center justify-center p-3 bg-white border border-matcha-300 hover:border-matcha-500 rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-95 group">
+                    <div class="w-10 h-10 rounded-xl bg-matcha-100 text-matcha-800 flex items-center justify-center text-lg mb-1 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-faucet-drip"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700">Sula 💧</span>
+                </button>
+
+                <button onclick="openQuestionModal('fertilizer')" class="flex flex-col items-center justify-center p-3 bg-white border border-dustyPink hover:border-cherry rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-95 group">
+                    <div class="w-10 h-10 rounded-xl bg-pink-100 text-cherry flex items-center justify-center text-lg mb-1 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700">Besin Ver 🧪</span>
+                </button>
+
+                <button onclick="openQuestionModal('love')" class="flex flex-col items-center justify-center p-3 bg-white border border-lightPink hover:border-bordeaux rounded-2xl shadow-sm hover:shadow-md transition-all active:scale-95 group">
+                    <div class="w-10 h-10 rounded-xl bg-red-100 text-bordeaux flex items-center justify-center text-lg mb-1 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-heart"></i>
+                    </div>
+                    <span class="text-xs font-bold text-slate-700">Sevgi Göster ❤️</span>
+                </button>
+            </div>
+
+            <div id="withered-notice" class="hidden mt-4 p-3 bg-cherry/10 border border-cherry/30 rounded-xl text-center">
+                <p class="text-xs font-semibold text-cherry">Şakayık yaşlandı ve soldu! Dökülen 3 yaprağa dokunarak toplayın.</p>
+            </div>
+        </div>
+
+
+        <!-- 2. MOD: KART EŞLEŞTİRME OYUNU GÖRÜNÜMÜ -->
+        <div id="card-game-view" class="hidden w-full flex flex-col items-center">
+            <div class="text-center mb-4">
+                <span class="px-3 py-1 bg-cherry/10 text-cherry text-xs font-bold rounded-full border border-cherry/20">Mini Oyun Modu</span>
+                <h2 class="font-cormorant text-3xl font-bold text-bordeaux mt-1">Kader Çiçekleri Eşleştirme</h2>
+                <p class="text-xs text-slate-600">Bütün çiçeğe ait kart çiftlerini bularak son kehaneti ortaya çıkarın.</p>
+            </div>
+
+            <!-- Kart Izgarası -->
+            <div id="cards-grid" class="grid grid-cols-4 gap-2.5 w-full max-w-md my-2">
+                <!-- JS ile kartlar üretilecek -->
+            </div>
+
+            <!-- Oyun Tamamlandı Mesajı -->
+            <div id="game-complete-msg" class="hidden mt-4 text-center bg-chestnut-900 text-white p-4 rounded-2xl border border-dustyPink w-full shadow-2xl">
+                <h3 class="font-cormorant text-2xl font-bold text-dustyPink">Tebrikler! Bütün Kartları Buldunuz 🎉</h3>
+                <p class="text-xs text-matcha-300 mt-1">Kader halkası tamamlandı. Son aşamaya geçebilirsiniz.</p>
+                <button onclick="showFinalLoversScreen()" class="mt-3 px-6 py-2.5 bg-cherry hover:bg-bordeaux text-white text-xs font-bold rounded-full shadow-lg transition-transform hover:scale-105 border border-dustyPink/50">
+                    Son Kehaneti Aç ✨
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- FİNAL SAHNESİ: Komple Karanlık & Kayan Aşıklar Tarot Kartı -->
+    <div id="final-lovers-screen" class="hidden fixed inset-0 bg-black z-50 flex flex-col items-center justify-center p-4 text-center overflow-y-auto">
+        
+        <!-- Kayan Aşıklar Tarot Kartı -->
+        <div class="relative w-56 h-96 sm:w-64 sm:h-[25rem] bg-gradient-to-b from-chestnut-900 via-bordeaux to-chestnut-900 rounded-2xl border-4 border-dustyPink shadow-[0_0_50px_rgba(244,194,194,0.4)] p-4 flex flex-col items-center justify-between animate-tarot mb-6 select-none shrink-0">
+            <div class="w-full flex justify-between items-center text-dustyPink text-xs font-serif border-b border-dustyPink/30 pb-1">
+                <span>VI</span>
+                <span class="tracking-widest uppercase">TAROT</span>
+                <span>VI</span>
+            </div>
+            
+            <div class="my-auto flex flex-col items-center">
+                <i class="fa-solid fa-heart-pulse text-cherry text-5xl mb-3 animate-pulse"></i>
+                <div class="flex items-center gap-3 text-dustyPink text-3xl mb-2">
+                    <i class="fa-solid fa-venus"></i>
+                    <i class="fa-solid fa-sparkles text-matcha-300 text-xl"></i>
+                    <i class="fa-solid fa-mars"></i>
+                </div>
+                <i class="fa-solid fa-spa text-matcha-400 text-2xl"></i>
+            </div>
+
+            <div class="w-full border-t border-dustyPink/30 pt-2 text-center">
+                <h4 class="font-cormorant text-2xl font-bold text-lightPink tracking-wider uppercase">AŞIKLAR</h4>
+                <p class="text-[9px] text-dustyPink uppercase tracking-widest">THE LOVERS</p>
+            </div>
+        </div>
+
+        <!-- Vurgulu Metin Kutusu -->
+        <div class="max-w-md bg-white/10 backdrop-blur-md p-6 rounded-3xl border border-dustyPink/30 shadow-2xl text-left">
+            <p class="font-cormorant text-lg sm:text-xl text-white/90 leading-relaxed font-medium text-center">
+                "Kaderin bahçesinde filizlenen her 
+                <span class="text-matcha-400 font-bold text-2xl">Y</span>aprak, 
+                gökyüzünden süzülen 
+                <span class="text-cherry font-bold text-2xl">S</span>evginin ve 
+                bereketi getiren 
+                <span class="text-matcha-400 font-bold text-2xl">A</span>ğustos 
+                <span class="text-matcha-400 font-bold text-2xl">Ğ</span>arip 
+                <span class="text-cherry font-bold text-2xl">E</span>sintisiyle büyür. 
+                Ruhuna düşen bu 
+                <span class="text-matcha-400 font-bold text-2xl">M</span>istik 
+                <span class="text-cherry font-bold text-2xl">N</span>efes, 
+                <span class="text-matcha-400 font-bold text-2xl">U</span>muda 
+                <span class="text-matcha-400 font-bold text-2xl">R</span>ehber olur. 
+                kalb<span class="text-cherry font-bold text-2xl">İ</span>ndeki 
+                <span class="text-cherry font-bold text-2xl">S</span>essiz 
+                <span class="text-cherry font-bold text-2xl">E</span>zgiler 
+                <span class="text-cherry font-bold text-2xl">V</span>e 
+                rüzgar, sana 
+                <span class="text-cherry font-bold text-2xl">İ</span>çtenlikle fısıldar; 
+                <span class="text-cherry font-bold text-2xl">Y</span>aşama 
+                <span class="text-cherry font-bold text-2xl">O</span>lan 
+                <span class="text-cherry font-bold text-2xl">R</span>uhun 
+                <span class="text-cherry font-bold text-2xl">U</span>yumlu 
+                <span class="text-cherry font-bold text-2xl">M</span>ucizesini..."
+            </p>
+
+            <!-- Vurgu Sözlüğü / Açıklama -->
+            <div class="mt-4 pt-3 border-t border-white/20 flex justify-around text-center">
+                </div>
+            </div>
+        </div>
+
+        <button onclick="resetGame()" class="mt-6 px-6 py-2 bg-white/20 hover:bg-white/30 text-white text-xs font-semibold rounded-full border border-white/30 transition-all">
+            Yeniden Başla 🔄
+        </button>
+    </div>
+
+    <!-- MODAL: ÇOCUK GELİŞİMİ SORULARI -->
+    <div id="question-modal" class="hidden fixed inset-0 bg-black/60 z-50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-dustyPink text-center relative animate-fade-in">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="w-12 h-12 bg-cherry/10 text-cherry rounded-full flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <span class="text-[10px] uppercase font-bold tracking-widest text-matcha-800 bg-matcha-100 px-3 py-1 rounded-full">Bakım İçin Soru</span>
+            <h3 id="modal-question-title" class="text-sm font-bold text-slate-800 mt-2 mb-4">
+                Soru yükleniyor...
+            </h3>
+
+            <div id="modal-answers" class="space-y-2 text-left">
+                <!-- Yanıtlar JS ile eklenecektir -->
+            </div>
+
+            <p id="modal-feedback" class="text-xs font-semibold mt-3 hidden"></p>
+        </div>
+    </div>
+
+    <script>
+        // Oyun Durum Değişkenleri
+        let growthProgress = 10;
+        let currentStage = 1;
+        let collectedLeavesCount = 0;
+        let activeCareType = null;
+
+        // Çocuk Gelişimi Soruları Havuzu
+        const childQuestions = [
+            {
+                q: "Bebeklerde ince motor becerilerin gelişimini en çok hangisi destekler?",
+                answers: [
+                    { text: "Küçük nesneleri parmakla tutma oyunları", correct: true },
+                    { text: "Sadece müzik dinletmek", correct: false },
+                    { text: "Televizyon izletmek", correct: false }
+                ]
+            },
+            {
+                q: "Okul öncesi çocuklarda hayal gücünü geliştiren en etkili yöntem nedir?",
+                answers: [
+                    { text: "Serbest oyun ve masal anlatımı", correct: true },
+                    { text: "Sürekli ders çalıştırmak", correct: false },
+                    { text: "Tablet oyunları oynamak", correct: false }
+                ]
+            },
+            {
+                q: "Çocuklarda duygusal zekayı (EQ) güçlendirmek için ebeveyn ne yapmalıdır?",
+                answers: [
+                    { text: "Duygularını ifade etmesine izin vermek", correct: true },
+                    { text: "Ağladığında hemen kızmak", correct: false },
+                    { text: "Duygularını görmezden gelmek", correct: false }
+                ]
+            },
+            {
+                q: "Çocukların düzenli uyku alışkanlığı kazanması neden önemlidir?",
+                answers: [
+                    { text: "Büyüme hormonu salgılanması ve zihinsel gelişim için", correct: true },
+                    { text: "Sadece ebeveynlerin dinlenmesi için", correct: false },
+                    { text: "Çok önemli değildir", correct: false }
+                ]
+            }
+        ];
+
+        // Çiçek Aşamaları İllüstrasyonları
+        function renderPlantGraphic() {
+            const container = document.getElementById('plant-graphic');
+            if (currentStage === 1) {
+                container.innerHTML = `
+                    <div class="animate-bounce">
+                        <i class="fa-solid fa-seedling text-matcha-400 text-6xl filter drop-shadow-[0_0_10px_rgba(129,199,132,0.5)]"></i>
+                    </div>
+                `;
+            } else if (currentStage === 2) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center animate-pulse">
+                        <i class="fa-solid fa-spa text-lightPink text-7xl filter drop-shadow-[0_0_15px_rgba(255,182,193,0.6)]"></i>
+                        <i class="fa-solid fa-stem text-matcha-500 text-3xl -mt-2"></i>
+                    </div>
+                `;
+            } else if (currentStage === 3) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center transition-all">
+                        <i class="fa-solid fa-flower text-cherry text-8xl filter drop-shadow-[0_0_25px_rgba(210,4,45,0.8)]"></i>
+                    </div>
+                `;
+            } else if (currentStage === 4) {
+                container.innerHTML = `
+                    <div class="flex flex-col items-center opacity-70">
+                        <i class="fa-solid fa-plant-wilt text-amber-700 text-8xl"></i>
+                    </div>
+                `;
+            }
+        }
+
+        // Arayüzü Güncelleme
+        function updateUI() {
+            document.getElementById('progress-bar').style.width = `${growthProgress}%`;
+            
+            const badge = document.getElementById('stage-badge');
+            const title = document.getElementById('stage-title');
+            const desc = document.getElementById('stage-desc');
+
+            if (growthProgress < 35) {
+                currentStage = 1;
+                badge.innerText = "Aşama 1: Tohum / Filiz";
+                title.innerText = "Şakayığınız Filizleniyor";
+                desc.innerText = "Toprağı nemlendirmek ve filizi beslemek için soruları yanıtlayarak bakım yapın.";
+            } else if (growthProgress < 75) {
+                currentStage = 2;
+                badge.innerText = "Aşama 2: Gonca Çiçek";
+                title.innerText = "Gonca Renkleniyor";
+                desc.innerText = "Şakayığınız tomurcuklandı! Açması için biraz daha sevgi ve su verin.";
+            } else if (growthProgress < 100) {
+                currentStage = 3;
+                badge.innerText = "Aşama 3: Tam Açmış Şakayık";
+                title.innerText = "Muhteşem Şakayık Açtı!";
+                desc.innerText = "Çiçeğiniz zirve güzelliğinde. Doğanın döngüsünü tamamlamak için bakıma devam edin.";
+            } else {
+                currentStage = 4;
+                badge.innerText = "Aşama 4: Solma & Yaprak Dökümü";
+                title.innerText = "Şakayık Yaşlandı";
+                desc.innerText = "Çiçek yapraklarını döktü. Dökülen 3 yaprağa dokunarak toplayın!";
+                
+                document.getElementById('action-buttons').classList.add('hidden');
+                document.getElementById('withered-notice').classList.remove('hidden');
+                document.getElementById('fallen-leaves-container').classList.remove('hidden');
+            }
+
+            renderPlantGraphic();
+        }
+
+        // Soru Modalını Aç
+        window.openQuestionModal = function(type) {
+            activeCareType = type;
+            const modal = document.getElementById('question-modal');
+            const questionObj = childQuestions[Math.floor(Math.random() * childQuestions.length)];
+            
+            document.getElementById('modal-question-title').innerText = questionObj.q;
+            document.getElementById('modal-feedback').classList.add('hidden');
+
+            const answersDiv = document.getElementById('modal-answers');
+            answersDiv.innerHTML = '';
+
+            questionObj.answers.forEach(ans => {
+                const btn = document.createElement('button');
+                btn.className = "w-full text-left p-3 rounded-xl border border-slate-200 hover:border-cherry hover:bg-pink-50 text-xs font-medium transition-all";
+                btn.innerText = ans.text;
+                btn.onclick = () => handleAnswer(ans.correct);
+                answersDiv.appendChild(btn);
+            });
+
+            modal.classList.remove('hidden');
+        };
+
+        window.closeModal = function() {
+            document.getElementById('question-modal').classList.add('hidden');
+        };
+
+        function handleAnswer(isCorrect) {
+            const feedback = document.getElementById('modal-feedback');
+            feedback.classList.remove('hidden');
+
+            if (isCorrect) {
+                feedback.className = "text-xs font-semibold mt-3 text-matcha-800 bg-matcha-100 p-2 rounded-lg";
+                feedback.innerText = "Tebrikler! Doğru cevap. Bakım uygulanıyor ✨";
+                
+                setTimeout(() => {
+                    closeModal();
+                    growthProgress = Math.min(100, growthProgress + 25);
+                    updateUI();
+                }, 1000);
+            } else {
+                feedback.className = "text-xs font-semibold mt-3 text-cherry bg-red-100 p-2 rounded-lg";
+                feedback.innerText = "Yanlış cevap! Tekrar deneyin.";
+            }
+        }
+
+        // Yaprak Toplama
+        window.collectLeaf = function(leafNum) {
+            const leafElem = document.getElementById(`leaf-${leafNum}`);
+            if (leafElem.style.opacity === '0') return;
+
+            leafElem.style.opacity = '0';
+            leafElem.style.pointerEvents = 'none';
+            collectedLeavesCount++;
+
+            if (collectedLeavesCount >= 3) {
+                setTimeout(() => {
+                    startCardGame();
+                }, 600);
+            }
+        };
+
+        // Doğrudan Oyuna Atla
+        window.skipToCardGame = function() {
+            startCardGame();
+        };
+
+        // KART EŞLEŞTİRME OYUNU
+        const cardSymbols = [
+            { icon: 'fa-rose', label: 'Şakayık' },
+            { icon: 'fa-sun', label: 'Güneş' },
+            { icon: 'fa-droplet', label: 'Su' },
+            { icon: 'fa-heart', label: 'Sevgi' },
+            { icon: 'fa-seedling', label: 'Filiz' },
+            { icon: 'fa-moon', label: 'Gece' }
+        ];
+        let flippedCards = [];
+        let matchedPairs = 0;
+
+        window.startCardGame = function() {
+            document.getElementById('growing-game-view').classList.add('hidden');
+            document.getElementById('card-game-view').classList.remove('hidden');
+            document.getElementById('game-complete-msg').classList.add('hidden');
+            
+            const grid = document.getElementById('cards-grid');
+            grid.innerHTML = '';
+            matchedPairs = 0;
+            flippedCards = [];
+
+            const deck = [...cardSymbols, ...cardSymbols].sort(() => Math.random() - 0.5);
+
+            deck.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = 'h-24 bg-chestnut-800 border-2 border-dustyPink/40 rounded-xl flex flex-col items-center justify-center text-3xl cursor-pointer transition-all duration-300 hover:scale-105 shadow-md select-none text-dustyPink';
+                card.dataset.symbol = item.icon;
+                card.dataset.index = index;
+                card.innerHTML = `<i class="fa-solid fa-spa text-dustyPink/40"></i>`;
+                card.onclick = () => flipCard(card, item);
+                grid.appendChild(card);
+            });
+        };
+
+        function flipCard(card, item) {
+            if (flippedCards.length < 2 && !flippedCards.includes(card) && !card.classList.contains('matched')) {
+                card.classList.add('bg-white', 'text-cherry');
+                card.classList.remove('bg-chestnut-800', 'text-dustyPink');
+                card.innerHTML = `<i class="fa-solid ${item.icon} text-cherry text-2xl"></i><span class="text-[9px] text-bordeaux font-bold mt-1">${item.label}</span>`;
+                flippedCards.push({ card, item });
+
+                if (flippedCards.length === 2) {
+                    checkMatch();
+                }
+            }
+        }
+
+        function checkMatch() {
+            const [c1, c2] = flippedCards;
+            if (c1.item.icon === c2.item.icon) {
+                c1.card.classList.add('matched', 'opacity-60');
+                c2.card.classList.add('matched', 'opacity-60');
+                matchedPairs++;
+                flippedCards = [];
+
+                if (matchedPairs === cardSymbols.length) {
+                    setTimeout(() => {
+                        document.getElementById('game-complete-msg').classList.remove('hidden');
+                    }, 500);
+                }
+            } else {
+                setTimeout(() => {
+                    c1.card.className = 'h-24 bg-chestnut-800 border-2 border-dustyPink/40 rounded-xl flex flex-col items-center justify-center text-3xl cursor-pointer transition-all duration-300 hover:scale-105 shadow-md select-none text-dustyPink';
+                    c1.card.innerHTML = `<i class="fa-solid fa-spa text-dustyPink/40"></i>`;
+                    
+                    c2.card.className = 'h-24 bg-chestnut-800 border-2 border-dustyPink/40 rounded-xl flex flex-col items-center justify-center text-3xl cursor-pointer transition-all duration-300 hover:scale-105 shadow-md select-none text-dustyPink';
+                    c2.card.innerHTML = `<i class="fa-solid fa-spa text-dustyPink/40"></i>`;
+                    
+                    flippedCards = [];
+                }, 900);
+            }
+        }
+
+        // Final Kararma Ekranını Göster
+        window.showFinalLoversScreen = function() {
+            const overlay = document.getElementById('screen-overlay');
+            overlay.classList.remove('opacity-0');
+            overlay.classList.add('opacity-100');
+
+            setTimeout(() => {
+                document.getElementById('card-game-view').classList.add('hidden');
+                document.getElementById('final-lovers-screen').classList.remove('hidden');
+
+                setTimeout(() => {
+                    overlay.classList.remove('opacity-100');
+                    overlay.classList.add('opacity-0');
+                }, 300);
+            }, 800);
+        };
+
+        // Sıfırla
+        window.resetGame = function() {
+            growthProgress = 10;
+            currentStage = 1;
+            collectedLeavesCount = 0;
+
+            document.getElementById('final-lovers-screen').classList.add('hidden');
+            document.getElementById('card-game-view').classList.add('hidden');
+            document.getElementById('growing-game-view').classList.remove('hidden');
+            document.getElementById('action-buttons').classList.remove('hidden');
+            document.getElementById('withered-notice').classList.add('hidden');
+            document.getElementById('fallen-leaves-container').classList.add('hidden');
+
+            [1, 2, 3].forEach(i => {
+                const l = document.getElementById(`leaf-${i}`);
+                if(l) {
+                    l.style.opacity = '1';
+                    l.style.pointerEvents = 'auto';
+                }
+            });
+
+            updateUI();
+        };
+
+        // İlk Yükleme
+        window.onload = function() {
+            updateUI();
+        };
+    </script>
+</body>
+</html>
