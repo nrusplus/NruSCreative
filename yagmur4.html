@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#171b27">
+<meta name="description" content="Işığa, anılara ve şakayıklarla dolu bir gün batımına uzanan küçük bir hikâye.">
+<title>Sana Giden Yol</title>
+<style>
+:root{color-scheme:light;--ink:#292536;--muted:#77717f;--paper:rgba(255,252,249,.92);--line:rgba(75,54,72,.13);--shadow:0 24px 70px rgba(22,20,34,.19)}
+*{box-sizing:border-box}html{min-width:320px;min-height:100%;scroll-behavior:smooth}body{margin:0;min-height:100svh;color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#151923;overflow-x:hidden}button,input{font:inherit}button{color:inherit}button:focus-visible,input:focus-visible{outline:3px solid #d991a5;outline-offset:3px}
+.world{--glow:0;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 51% 97%,rgba(240,143,91,calc(.02 + var(--glow)*.24)),transparent 49%),linear-gradient(180deg,#121722 0%,#1b1e2c 46%,#292336 72%,#36283b 100%);transition:background 1.5s}
+.world[data-light="1"]{--glow:.18}.world[data-light="2"]{--glow:.35}.world[data-light="3"]{--glow:.55}.world[data-light="4"]{--glow:.76}.world[data-light="5"]{--glow:1;background:radial-gradient(ellipse at 50% 87%,rgba(255,217,151,.72),transparent 34%),linear-gradient(180deg,#f5a6a0 0%,#f4a486 34%,#e99783 55%,#b97886 100%)}
+.stars{position:absolute;inset:0;opacity:calc(1 - var(--glow));transition:opacity 1.2s;background-image:radial-gradient(1px 1px at 9% 21%,#fff 60%,transparent),radial-gradient(1px 1px at 17% 43%,#fff 60%,transparent),radial-gradient(1px 1px at 37% 17%,#fff 60%,transparent),radial-gradient(1px 1px at 68% 28%,#fff 60%,transparent),radial-gradient(1px 1px at 83% 13%,#fff 60%,transparent),radial-gradient(1.5px 1.5px at 91% 38%,#fff 60%,transparent),radial-gradient(1px 1px at 57% 9%,#fff 60%,transparent)}
+.horizon{position:absolute;inset:auto -10% -11%;height:34%;background:linear-gradient(160deg,transparent 0 22%,rgba(32,34,46,.84) 22.3% 41%,transparent 41.3%),linear-gradient(200deg,transparent 0 30%,rgba(24,30,42,.9) 30.3% 54%,transparent 54.3%);opacity:calc(1 - var(--glow)*.94);transition:opacity 1.2s}
+.path-glow{position:absolute;left:50%;bottom:-3%;width:min(55vw,560px);height:52%;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(237,162,123,calc(var(--glow)*.13)));clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);transition:background 1.2s}
+.sun{position:absolute;width:clamp(100px,18vw,205px);aspect-ratio:1;border-radius:50%;left:50%;bottom:13%;transform:translateX(-50%) scale(.72);opacity:0;background:radial-gradient(circle at 38% 33%,#fff4c4,#ffd29a 48%,#f5a580 75%);box-shadow:0 0 85px 35px rgba(255,205,151,.37);transition:opacity 1.5s,transform 1.7s cubic-bezier(.2,.8,.2,1)}
+[data-light="5"] .sun{opacity:1;transform:translateX(-50%) scale(1)}.fireflies{position:absolute;inset:0}.firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe8a4;box-shadow:0 0 12px 4px rgba(255,221,132,.7);animation:drift 4s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(9px,-20px);opacity:.35}}.petal-field{position:absolute;inset:auto 0 0;height:28%;opacity:0;transition:opacity 1.7s}[data-light="5"] .petal-field{opacity:1}
+.field-flower{position:absolute;bottom:-15px;font-size:clamp(25px,4vw,48px);filter:drop-shadow(0 3px 8px #8f526055);animation:sway 4s ease-in-out infinite alternate}@keyframes sway{to{transform:rotate(9deg) translateY(-4px)}}
+.page{width:min(100% - 32px,990px);margin:0 auto;padding:23px 0 40px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;color:#fff7f0}.brand{display:flex;align-items:center;gap:11px}.brand-mark{display:grid;place-items:center;width:39px;height:39px;border:1px solid #ffffff38;border-radius:50%;font-size:20px;background:#ffffff0d}.brand-copy{line-height:1.2}.brand-copy strong{display:block;font:500 16px Georgia,serif;letter-spacing:.02em}.brand-copy span{color:#ffffff9c;font-size:10px;letter-spacing:.18em;text-transform:uppercase}.top-meta{display:flex;align-items:center;gap:12px;color:#ffffffbf;font-size:12px}.progress-count{border:1px solid #ffffff30;border-radius:999px;padding:7px 11px;white-space:nowrap}.progress-count b{color:#ffe1ad}
+.journey{display:flex;align-items:flex-start;justify-content:space-between;position:relative;margin:26px 2px 34px}.journey::before{content:"";position:absolute;left:8%;right:8%;top:14px;height:1px;background:#ffffff38}.journey-fill{position:absolute;left:8%;top:14px;height:2px;width:0;background:linear-gradient(90deg,#e5bc7d,#ffd6a5);transition:width .65s;box-shadow:0 0 8px #ffd6a580}.journey-stop{appearance:none;border:0;padding:0;position:relative;z-index:1;display:grid;justify-items:center;gap:7px;background:transparent;color:#ffffff8c;cursor:default;font-size:10px}.journey-stop .dot{display:grid;place-items:center;width:29px;height:29px;border-radius:50%;border:1px solid #ffffff59;background:#20202c;color:#ffffffb0;font-size:11px;transition:all .35s}.journey-stop[aria-current="step"]{color:#fff8ef}.journey-stop[aria-current="step"] .dot{border-color:#ffe1ad;color:#36293b;background:#ffe1ad;box-shadow:0 0 17px #ffe1ad77}.journey-stop.is-done{color:#ffebcb;cursor:pointer}.journey-stop.is-done .dot{border-color:#f1c78c;background:#bc8975;color:#fff}.journey-stop:disabled{cursor:default}.journey-stop .stop-name{max-width:100px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro{text-align:center;color:#fff8f1;margin:0 auto 20px;max-width:650px;animation:rise .7s both}.eyebrow{color:#f0cfaa;font-size:10px;font-weight:650;letter-spacing:.22em;text-transform:uppercase}.intro h1{margin:8px 0 7px;font:400 clamp(27px,5vw,43px)/1.13 Georgia,"Times New Roman",serif;text-wrap:balance}.intro p{margin:0;color:#fff8f1ba;font-size:14px;line-height:1.6}
+.glass-card{background:var(--paper);border:1px solid #fff9;border-radius:23px;box-shadow:var(--shadow);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);overflow:hidden;animation:rise .65s .04s both}@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.card-head{padding:22px 26px 15px;display:flex;align-items:flex-start;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line)}.chapter{display:flex;gap:12px;align-items:center}.chapter-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:14px;background:#795c7212;font-size:21px}.chapter h2{margin:0;font:500 23px Georgia,serif}.chapter p{margin:3px 0 0;color:var(--muted);font-size:12px;line-height:1.45}.chapter-tag{border-radius:999px;padding:7px 10px;background:#7b627313;color:#76576f;font-size:10px;white-space:nowrap}
+.card-body{padding:22px 26px 26px;min-height:270px}.question-box{max-width:620px;margin:0 auto}.memory-illustration{margin:0 auto 14px;width:56px;height:56px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#f2dfd2,#f8eee6);font-size:26px}.prompt{text-align:center;margin:0 auto 16px;font:500 clamp(20px,3.6vw,26px)/1.34 Georgia,serif;text-wrap:balance}.hint{margin:0 auto 18px;width:fit-content;color:#77717e;background:#7561760b;border-radius:999px;padding:7px 11px;font-size:12px}.answer-row{display:flex;gap:9px;max-width:480px;margin:0 auto}.answer-input{flex:1;min-width:0;border:1px solid #d9d0d5;border-radius:12px;background:#fffdfa;padding:13px 14px;color:var(--ink)}
+.primary,.secondary,.soft-button{appearance:none;cursor:pointer;border-radius:12px;border:1px solid transparent;transition:transform .16s,box-shadow .2s,background .2s}.primary{padding:12px 17px;color:#fffaf8;font-weight:650;background:linear-gradient(135deg,#765671,#9e6f7e);box-shadow:0 7px 18px #79566e30}.primary:hover{transform:translateY(-1px);box-shadow:0 10px 21px #79566e3c}.secondary{padding:10px 14px;background:#fffdfa;border-color:#ded5d9;color:#62545f;font-size:13px}.soft-button{background:#f1e8e8;color:#6c4e65;padding:10px 14px;font-size:13px;font-weight:600}button:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.feedback{min-height:22px;text-align:center;margin:13px auto 0;color:#5c785e;font-size:13px}.feedback.is-error{color:#a04f61}.stage-actions{display:flex;justify-content:center;gap:9px;margin-top:15px;flex-wrap:wrap}.section-note{color:#837c84;text-align:center;font-size:12px;margin:16px auto 0}
+.puzzle-wrap{max-width:700px;margin:0 auto}.puzzle-instruction{text-align:center;margin:0 0 18px;color:#6f6872;font-size:13px}.bridge-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 auto 19px;max-width:570px}.bridge-slot{min-height:77px;border-radius:15px;border:1px dashed #bcaeb9;background:#f8f3f0;display:grid;place-items:center;color:#a39aa2;position:relative;transition:.2s}.bridge-slot::before{content:attr(data-number);position:absolute;top:6px;left:9px;font-size:9px;color:#a69ca3}.bridge-slot.is-over{background:#f2e5e7;border-color:#bb8294}.bridge-slot.has-tile{border-style:solid;background:#e9ddd7;color:#594858}.stone{border:1px solid #e3d6d2;border-radius:12px;min-height:56px;padding:10px 8px;display:grid;place-items:center;background:linear-gradient(145deg,#fffdfa,#f3e9e4);box-shadow:0 4px 12px #59404b12;font:14px Georgia,serif;text-align:center}.bridge-slot .stone{width:calc(100% - 10px);min-height:52px}.tile-bank{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tile-button{cursor:grab;border:0;padding:0;background:transparent}.tile-button:active{cursor:grabbing}.tile-button.is-selected .stone{outline:2px solid #a97589;outline-offset:2px}.tile-bank .stone{min-width:95px}
+.match-wrap{max-width:470px;margin:0 auto}.match-status{text-align:center;color:#77717f;margin:0 0 14px;font-size:13px}.match-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.memory-card{min-width:0;aspect-ratio:1.12;border:1px solid #e2d6dc;border-radius:15px;cursor:pointer;background:linear-gradient(145deg,#80657e,#654e70);color:#fff;font-size:24px;box-shadow:0 6px 14px #3d2e4112;transition:transform .24s,background .2s,border .2s}.memory-card:hover:not(:disabled){transform:translateY(-2px)}.memory-card.is-open{background:#fffaf8;border-color:#d9bec9;color:#73566d;transform:rotateY(180deg)}.memory-card.is-matched{background:#f0e2db;border-color:#d9b7a5;color:#8b5f6f;cursor:default}.memory-card .card-symbol{display:inline-block}.memory-card.is-open .card-symbol{transform:rotateY(180deg)}
+.catch-wrap{max-width:640px;margin:0 auto}.catch-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}.catch-stat{display:flex;align-items:baseline;gap:6px;color:#756b76;font-size:12px}.catch-stat strong{color:#74546b;font-size:19px}.catch-board{height:222px;position:relative;overflow:hidden;border-radius:17px;border:1px solid #ead8dc;background:radial-gradient(ellipse at 50% 110%,#f4d4cd,transparent 60%),linear-gradient(150deg,#f7ecea,#f5e5e5 55%,#f8eddf)}.catch-board::before,.catch-board::after{content:"";position:absolute;width:85%;height:85%;bottom:-58%;left:7%;border:1px solid #c89fab45;border-radius:50%;transform:rotate(-18deg)}.catch-board::after{width:65%;left:18%;bottom:-52%;transform:rotate(19deg)}.catch-hint{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#907f89;font:18px Georgia,serif;pointer-events:none}
+.bud{position:absolute;z-index:2;display:grid;place-items:center;width:43px;height:43px;border:0;border-radius:50%;background:#fff7f4;box-shadow:0 5px 18px #bd7b9250;cursor:pointer;font-size:23px;animation:bud-in .3s cubic-bezier(.2,.8,.3,1.4),bud-float 2.2s ease-in-out infinite alternate}.bud:hover{transform:scale(1.12)}@keyframes bud-in{from{opacity:0;scale:.3}to{opacity:1;scale:1}}@keyframes bud-float{to{translate:0 -7px}}.timer-track{height:5px;background:#eadde2;border-radius:99px;overflow:hidden;margin-top:12px}.timer-fill{height:100%;width:100%;background:linear-gradient(90deg,#cb8f9e,#e7b873);transition:width .3s linear}
+.door-wrap{max-width:650px;margin:0 auto;text-align:center}.door-art{width:74px;height:82px;margin:0 auto 13px;border-radius:40px 40px 10px 10px;border:2px solid #ad8c9d;background:linear-gradient(145deg,#7d6076,#543e5d);box-shadow:inset 0 0 0 6px #fff1,0 9px 19px #60455c24;display:grid;place-items:center;color:#ffe5a8;font-size:24px;transition:.55s}.door-art.is-open{background:linear-gradient(145deg,#f3c28a,#e58e83);border-color:#f1cd96;box-shadow:0 0 34px #edae7b88;transform:perspective(120px) rotateY(-12deg)}.door-prompt{margin:0 auto 15px;font:20px Georgia,serif}.sequence-progress{display:flex;justify-content:center;gap:8px;margin:0 auto 16px}.sequence-step{width:27px;height:27px;display:grid;place-items:center;border:1px solid #d8cbd2;border-radius:50%;color:#a095a0;font-size:11px}.sequence-step.is-done{background:#84637a;border-color:#84637a;color:white}.door-choices{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}.choice-button{border:1px solid #dfd2d8;border-radius:999px;background:#fffdfa;padding:11px 15px;color:#645464;cursor:pointer;transition:.18s}.choice-button:hover:not(:disabled){background:#f5e9e8;border-color:#c99bab;transform:translateY(-1px)}.choice-button.is-picked{background:#ede1e5;color:#8c6479;text-decoration:line-through}
+.finale{text-align:center;padding:4px 0 0}.finale-art{position:relative;margin:0 auto 8px;width:180px;height:102px}.finale-sun{position:absolute;left:50%;top:9px;width:75px;height:75px;transform:translateX(-50%);border-radius:50%;background:linear-gradient(145deg,#fff0b6,#f5b17e 72%);box-shadow:0 0 40px #efa98775}.peony{position:absolute;z-index:1;bottom:0;font-size:44px;filter:drop-shadow(0 4px 4px #86516825);animation:sway 3.7s ease-in-out infinite alternate}.peony.left{left:13px;transform:rotate(-13deg)}.peony.right{right:12px;font-size:51px;animation-delay:.7s}.peony.center{left:50%;transform:translateX(-50%);bottom:-5px;font-size:58px;animation-delay:.3s}.finale h2{margin:4px 0 9px;font:400 clamp(26px,5vw,37px) Georgia,serif;color:#654458}.finale-copy{max-width:560px;margin:0 auto;color:#6f5b6b;font-size:14px;line-height:1.75;white-space:pre-line}.note-toggle{margin:19px auto 0}.surprise-note{max-width:510px;margin:14px auto 0;padding:15px 18px;border-radius:15px;background:#fff7f0;border:1px solid #f0d8d1;color:#745668;font:16px/1.7 Georgia,serif;white-space:pre-line;animation:rise .35s both}.final-actions{margin-top:19px}.whatsapp-button{display:inline-flex;align-items:center;gap:7px;padding:12px 16px;border-radius:12px;background:#208d5b;color:#fff;text-decoration:none;font-size:13px;font-weight:650;box-shadow:0 6px 16px #208d5b33}.whatsapp-button:hover{background:#18764b;transform:translateY(-1px)}.record-note{margin:14px auto 0;color:#806c7a;font-size:11px;line-height:1.5}
+.petal{position:fixed;top:-24px;z-index:5;pointer-events:none;color:#fff1e8;opacity:.84;animation:fall linear forwards;text-shadow:0 1px 7px #b5668066}@keyframes fall{to{transform:translate(var(--drift),108vh) rotate(500deg);opacity:.15}}
+.footer{text-align:center;color:#fff9;font-size:11px;margin-top:19px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}.shake{animation:shake .32s ease}@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@media(max-width:600px){.page{width:min(100% - 22px,500px);padding-top:15px}.topbar{gap:8px}.brand-mark{width:35px;height:35px}.brand-copy strong{font-size:14px}.brand-copy span{font-size:8px}.top-meta{font-size:10px}.journey{margin:23px 0 26px}.journey::before{left:9%;right:9%}.journey-fill{left:9%}.journey-stop .stop-name{max-width:57px;font-size:9px}.journey-stop .dot{width:27px;height:27px}.intro{margin-bottom:16px}.intro p{font-size:13px}.glass-card{border-radius:19px}.card-head{padding:17px 16px 13px}.chapter-icon{width:38px;height:38px;flex-basis:38px}.chapter h2{font-size:20px}.chapter p{font-size:11px}.chapter-tag{display:none}.card-body{padding:19px 15px 22px;min-height:280px}.answer-row{flex-direction:column}.answer-row .primary{min-height:46px}.bridge-slots{gap:5px}.bridge-slot{min-height:69px;border-radius:11px}.stone{font-size:12px;padding:7px 4px;min-height:49px}.bridge-slot .stone{width:calc(100% - 6px);min-height:47px}.tile-bank .stone{min-width:75px}.match-grid{gap:7px}.memory-card{border-radius:12px;font-size:21px}.catch-board{height:205px}.catch-top{align-items:flex-start}.choice-button{padding:10px 12px;font-size:12px}.footer{margin-top:15px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.trail-map{--route-light:0;position:relative;height:132px;margin:18px 0 7px;overflow:hidden;border:1px solid #ffffff30;border-radius:19px;background:linear-gradient(155deg,#242737,#46394b 70%,#73505c);box-shadow:0 10px 32px #11121d35;transition:background 1s}
+.trail-map[data-light="1"]{background:linear-gradient(155deg,#353444,#65505b 72%,#a46f71)}
+.trail-map[data-light="2"]{background:linear-gradient(155deg,#65515f,#9c6970 72%,#d38a78)}
+.trail-map[data-light="3"]{background:linear-gradient(155deg,#9a6672,#d58b7d 72%,#edb084)}
+.trail-map[data-light="4"],.trail-map[data-light="5"]{background:linear-gradient(155deg,#d78183,#f1a17f 62%,#f8c88a)}
+.map-glow{position:absolute;width:86px;height:86px;right:10%;top:7px;border-radius:50%;background:radial-gradient(circle,#ffe3a8 0 28%,#ffd99b66 29% 48%,transparent 70%);opacity:.82;transition:transform 1s}
+.route-hills{position:absolute;inset:0;width:100%;height:100%}.route-hills path{fill:#171c2b4a}
+.route-road{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.road-edge{fill:none;stroke:#302b3a;stroke-width:42;stroke-linecap:round;opacity:.7}.road-center{fill:none;stroke:#e6c99b;stroke-width:2;stroke-dasharray:7 12;stroke-linecap:round;opacity:.72}
+.route-marker{position:absolute;z-index:2;top:17px;transform:translateX(-50%);font-size:16px;filter:drop-shadow(0 2px 4px #33243c88);opacity:.82}
+.route-marker:nth-of-type(1){left:18%}.route-marker:nth-of-type(2){left:35%}.route-marker:nth-of-type(3){left:52%}.route-marker:nth-of-type(4){left:69%}.route-marker:nth-of-type(5){left:85%}
+.traveler{position:absolute;z-index:3;top:22px;left:4%;width:55px;height:94px;transform:translateX(-50%);transition:left .9s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 3px 3px #211b2b70)}
+.traveler svg{width:100%;height:100%;overflow:visible}.traveler.is-walking{animation:walk-bob .38s ease-in-out 4}
+@keyframes walk-bob{50%{translate:0 -5px}}
+.trail-caption{position:absolute;z-index:4;left:12px;bottom:8px;margin:0;color:#fff9e8;font-size:10px;text-shadow:0 1px 4px #2a203b;letter-spacing:.02em}
+.story-choice{max-width:650px;margin:0 auto;text-align:center}.choice-scene-icon{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 11px;border-radius:50%;background:linear-gradient(145deg,#f0d7cd,#fff5e7);box-shadow:0 6px 18px #765b7022;font-size:34px}
+.story-choice h3{margin:0 auto 7px;font:500 clamp(20px,3vw,25px) Georgia,serif;color:#4b3e4d}.story-choice>p{margin:0 auto 17px;color:#7a707b;font-size:13px;line-height:1.55}
+.story-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;max-width:560px;margin:0 auto}
+.story-option{min-height:77px;padding:14px;border:1px solid #e3d4da;border-radius:15px;background:linear-gradient(145deg,#fffdfa,#f8efed);color:#635264;text-align:left;cursor:pointer;box-shadow:0 4px 13px #59404b0d;transition:transform .18s,border .18s,box-shadow .18s}
+.story-option:hover{transform:translateY(-2px);border-color:#c99cab;box-shadow:0 8px 17px #59404b18}.story-option b{display:block;margin-bottom:4px;color:#ad7a88;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.story-option span{font:15px/1.45 Georgia,serif}
+.choice-echo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 auto 17px;padding:10px 12px;border:1px solid #eadbe0;border-radius:12px;background:#fcf5f1;color:#735c6b;font-size:12px;line-height:1.45}
+.choice-echo button{flex:0 0 auto;border:0;background:transparent;color:#9b687b;text-decoration:underline;text-underline-offset:2px;font-size:11px;cursor:pointer}
+.final-recap{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:14px auto 0}.final-recap span{padding:6px 9px;border-radius:999px;background:#f5e7e3;color:#866174;font-size:10px}
+@media(max-width:600px){.trail-map{height:112px;margin-top:15px;border-radius:15px}.traveler{top:13px;width:49px;height:88px}.map-glow{width:69px;height:69px}.story-options{grid-template-columns:1fr;gap:8px}.story-option{min-height:60px;padding:11px 13px}.story-option span{font-size:14px}.choice-scene-icon{width:59px;height:59px;font-size:30px}.choice-echo{align-items:flex-start;font-size:11px}.choice-echo button{max-width:100px}}
+</style>
+</head>
+<body>
+<div class="world" id="world" data-light="0" aria-hidden="true">
+  <div class="stars"></div><div class="sun"></div><div class="horizon"></div><div class="path-glow"></div><div class="fireflies" id="fireflies"></div>
+  <div class="petal-field" aria-hidden="true">
+    <span class="field-flower" style="left:3%">🌸</span><span class="field-flower" style="left:15%;animation-delay:.4s">🌷</span><span class="field-flower" style="left:29%;animation-delay:1s">🌺</span><span class="field-flower" style="left:44%;animation-delay:.2s">🌸</span><span class="field-flower" style="left:61%;animation-delay:.8s">🌷</span><span class="field-flower" style="left:76%;animation-delay:.3s">🌺</span><span class="field-flower" style="left:91%;animation-delay:1.2s">🌸</span>
+  </div>
+</div>
+<main class="page">
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true">✿</div><div class="brand-copy"><strong>Sana Giden Yol</strong><span>küçük bir hikâye</span></div></div>
+    <div class="top-meta"><span class="progress-count"><b id="progressCount">0</b> / 5 ışık</span></div>
+  </header>
+  <section class="trail-map" id="trailMap" data-light="0" aria-label="Seçimlerle ilerleyen kadın gezgin">
+    <div class="map-glow"></div>
+    <svg class="route-hills" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 88 Q160 39 298 93T566 74T810 84T1000 48V150H0Z"/></svg>
+    <svg class="route-road" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path class="road-edge" d="M0 112 C170 77 280 132 448 103 S730 82 1000 111"/><path class="road-center" d="M0 112 C170 77 280 132 448 103 S730 82 1000 111"/></svg>
+    <span class="route-marker" aria-hidden="true">🏮</span><span class="route-marker" aria-hidden="true">🌉</span><span class="route-marker" aria-hidden="true">🌿</span><span class="route-marker" aria-hidden="true">✨</span><span class="route-marker" aria-hidden="true">🚪</span>
+    <div class="traveler" id="traveler" role="img" aria-label="Patikada ilerleyen kadın gezgin">
+      <svg viewBox="0 0 100 140" aria-hidden="true">
+        <ellipse cx="51" cy="132" rx="24" ry="5" fill="#211b2b" opacity=".4"/>
+        <path d="M41 88 36 119M58 88 65 118" fill="none" stroke="#352b3d" stroke-width="9" stroke-linecap="round"/>
+        <path d="m35 119-4 8 13 1M64 118l3 9 12 1" fill="none" stroke="#f3d6c1" stroke-width="6" stroke-linecap="round"/>
+        <path d="M36 54Q50 47 65 55l12 37q-25 14-51 0z" fill="#b9748d"/>
+        <path d="m38 60-13 22M64 60l12 20" fill="none" stroke="#f0c5aa" stroke-width="7" stroke-linecap="round"/>
+        <path d="M36 26Q32 5 51 5q22 0 20 29l-3 42q-8 11-34 0z" fill="#17131c"/>
+        <ellipse cx="52" cy="31" rx="14" ry="18" fill="#f4c8aa"/>
+        <path d="M38 27Q40 9 53 11q13 1 16 16l-8-5-7-9q-7 11-17 14z" fill="#17131c"/>
+        <path d="M40 42q12 8 24 0l2 20q-15 9-29 0z" fill="#17131c"/>
+        <path d="M67 59q11 3 10 15" fill="none" stroke="#d9ab83" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="72" cy="78" r="3" fill="#ffe4a9"/>
+      </svg>
+    </div>
+    <p class="trail-caption" id="trailCaption" aria-live="polite">Gezginimiz patikanın başında; ilk seçimini bekliyor.</p>
+  </section>
+  <nav class="journey" aria-label="Hikâye bölümleri" id="journey"><div class="journey-fill" id="journeyFill"></div></nav>
+  <section class="intro" aria-live="polite"><div class="eyebrow" id="eyebrow">BİRLİKTE AÇILAN BİR YOL</div><h1 id="pageTitle">Biraz ışık, biraz sen…</h1><p id="pageSubtitle">Her küçük adım, bizi gün batımına biraz daha yaklaştıracak.</p></section>
+  <section class="glass-card" aria-label="Hikâye bölümü">
+    <div class="card-head"><div class="chapter"><div class="chapter-icon" id="chapterIcon" aria-hidden="true">🏮</div><div><h2 id="chapterTitle">Sönük Fener</h2><p id="chapterSub">Patikanın başında seni bekleyen küçük bir bilmece.</p></div></div><span class="chapter-tag" id="chapterTag">1. BÖLÜM</span></div>
+    <div class="card-body" id="stageContent"></div>
+  </section>
+  <div class="footer" id="footerText">Yavaşça ilerle. Bu yolun her ışığı senin için.</div>
+</main>
+<script>
+"use strict";
+/*
+ KİŞİSELLEŞTİRME:
+ Soruyu, ipucunu, cevapları ve final notlarını GAME_CONFIG içinden değiştir.
+ Cevap karşılaştırması Türkçe karakter ve büyük/küçük harf farklarını tolere eder.
+ puzzleWords dizisinin sırası köprüdeki doğru cümledir.
+ doorSequence dizisinin sırası kilidi açar.
+*/
+const GAME_CONFIG = {
+  question: "İlk uzun sohbetimizde içtiğimiz içecek neydi?",
+  hint: "İpucu: Sıcak, demli ve ince belli bardakta 🍵",
+  acceptedAnswers: ["çay"],
+  wrongAnswer: "Fener henüz sönük… Bir anıyı daha düşün ve tekrar dene.",
+  puzzleWords: ["Seninle", "her yol", "güzel bir", "yere çıkar."],
+  matchingPairs: [
+    { id: "moon", symbol: "🌙", name: "Ay" },
+    { id: "star", symbol: "✨", name: "Yıldız" },
+    { id: "flower", symbol: "🌷", name: "Çiçek" },
+    { id: "heart", symbol: "💗", name: "Kalp" }
+  ],
+  catchGoal: 7,
+  catchSeconds: 20,
+  whatsappNumber: "905510908382",
+  doorChoices: [
+    { id: "laugh", label: "Birlikte gülüşümüz" },
+    { id: "little", label: "Küçük anlarımız" },
+    { id: "tomorrow", label: "Nice yarınlarımız" }
+  ],
+  doorSequence: ["laugh", "little", "tomorrow"],
+  finalTitle: "Bu yol hep sana çıksın",
+  finalMessage: "Karanlık patika da, en güzel gün batımı da seninle anlamlı.\nİyi ki varsın, iyi ki benim hikâyemdesin.",
+  surpriseNote: "Sana söylemek istediğim en güzel şey şu: Yanımda olduğunda dünya biraz daha yumuşak, günler biraz daha aydınlık. Seni çok seviyorum. 💛"
+};
+const STORAGE_KEY = "sana-giden-yol-kayit-v1";
+const STAGES = [
+  { name:"Fener", icon:"🏮", title:"Sönük Fener", sub:"Patikanın başında seni bekleyen küçük bir bilmece.", eyebrow:"BİRLİKTE AÇILAN BİR YOL", heading:"Biraz ışık, biraz sen…", copy:"Her küçük adım, bizi gün batımına biraz daha yaklaştıracak." },
+  { name:"Köprü", icon:"🪨", title:"Kırık Köprü", sub:"Bir cümleyi tamamla, taşlar yerine otursun.", eyebrow:"İLK IŞIK YANDI", heading:"Yol yavaşça beliriyor…", copy:"Her doğru adımda patika biraz daha aydınlanıyor." },
+  { name:"Dallar", icon:"🌫️", title:"Sisli Dallar", sub:"Birbirini bulan anılar sisin içinden çıkacak.", eyebrow:"KÖPRÜYÜ GEÇTİN", heading:"Anıların ışığı var…", copy:"Biraz dikkat, biraz da güzel şeyleri hatırlamak yeter." },
+  { name:"Kıvılcım", icon:"✨", title:"Işık Kıvılcımları", sub:"Uçuşan şakayık tomurcuklarını yakalamak için hazır ol.", eyebrow:"SİS DAĞILIYOR", heading:"Gün batımı yakında…", copy:"Ekranda beliren küçük ışıkları topla; acele etmeden, gülümseyerek." },
+  { name:"Kapı", icon:"🚪", title:"Kapı Kilidi", sub:"Son kapının ardında seni bekleyen güzel bir manzara var.", eyebrow:"SON IŞIĞA DOĞRU", heading:"Bir küçük seçim kaldı…", copy:"Bu kapıyı, birlikte biriktirdiğimiz güzelliklerin sırasıyla aç." }
+];
+const ROUTE_CHOICES = [
+  { prompt:"Patika iki kola ayrılıyor. Gezgin hangi yolu seçsin?", options:[
+    { label:"Eski fenerin ışığına doğru ilerlesin", echo:"Fenerli patikayı seçti; şimdi onu uyandıracak anıyı arıyor." },
+    { label:"Ateş böceklerini takip etsin", echo:"Ateş böceklerinin peşine düştü; ilk ışıklar yolunu bulmasına yardım ediyor." }
+  ] },
+  { prompt:"Kırık köprünün önündeyiz. Gezgin nasıl karşıya geçsin?", options:[
+    { label:"Köprüyü adım adım onarsın", echo:"Sabırla taşları bir araya getiriyor; köprü biraz daha sağlamlaşıyor." },
+    { label:"Önce güvenli taşları bulsun", echo:"En sağlam taşları seçti; şimdi doğru sırayı bulması gerekiyor." }
+  ] },
+  { prompt:"Sisli dallar arasında iki iz beliriyor. Hangisini izlesin?", options:[
+    { label:"Yaprakların arasındaki simgeleri arasın", echo:"Yaprakların arasına dikkatle bakıyor; tanıdık simgeler sisin içinden çıkıyor." },
+    { label:"Rüzgârın taşıdığı ışıkları takip etsin", echo:"Rüzgârın taşıdığı ışıkları izliyor; kaybolan anılar yeniden beliriyor." }
+  ] },
+  { prompt:"Küçük ışıklar etrafta uçuşuyor. Gezgin ne yapsın?", options:[
+    { label:"Parlayan tomurcukları toplasın", echo:"Şakayık tomurcuklarına uzanıyor; her biri patikaya sıcaklık katıyor." },
+    { label:"En hızlı kıvılcımların peşinden koşsun", echo:"Kıvılcımların peşine neşeyle düşüyor; gün batımı artık çok yakın." }
+  ] },
+  { prompt:"Son kapının önünde. Onu hangi dilekle açsın?", options:[
+    { label:"Birlikte biriktirdiğimiz güzel anılarla", echo:"Kapıyı güzel anılarınızla açmayı seçti; kilit usulca çözülüyor." },
+    { label:"Önümüzdeki güzel günleri hayal ederek", echo:"Kapıyı nice güzel yarının hayaliyle açmayı seçti; içeriden altın bir ışık süzülüyor." }
+  ] }
+];
+const completed = [false,false,false,false,false];
+let currentStage = 0, unlockedThrough = 0;
+let routeChoices = [null,null,null,null,null], routeProgress = 0;
+let placedTiles = [null,null,null,null], selectedTile = null;
+let puzzleTileOrder = shuffle(GAME_CONFIG.puzzleWords.map(function(_word,index){return index;}));
+let doorChoiceOrder = shuffle(GAME_CONFIG.doorChoices.slice());
+let matchDeck = [], openCards = [], matchedIds = [], matchBusy = false;
+let catchCount = 0, catchTimeLeft = GAME_CONFIG.catchSeconds, catchActive = false, catchTick = null, budSpawnTick = null, budId = 0, catchStarted = false;
+let doorProgress = 0, noteIsOpen = false;
+let actionLog = [], gameNumber = 1, storageReady = true;
+const $ = function (selector) { return document.querySelector(selector); };
+const world = $("#world"), content = $("#stageContent");
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, function (char) {
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[char];
+  });
+}
+function normalizeAnswer(value) {
+  return String(value).trim().toLocaleLowerCase("tr-TR")
+    .replace(/ı/g,"i").replace(/İ/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g")
+    .replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c").replace(/\s+/g," ");
+}
+function saveGame() {
+  const state={
+    version:1,completed:completed,currentStage:currentStage,unlockedThrough:unlockedThrough,
+    routeChoices:routeChoices,routeProgress:routeProgress,placedTiles:placedTiles,selectedTile:selectedTile,
+    puzzleTileOrder:puzzleTileOrder,doorChoiceOrder:doorChoiceOrder.map(function(choice){return choice.id;}),
+    matchDeck:matchDeck,openCards:openCards.length<2?openCards:[],matchedIds:matchedIds,
+    catchCount:catchCount,catchTimeLeft:catchTimeLeft,catchStarted:catchStarted,
+    doorProgress:doorProgress,noteIsOpen:noteIsOpen,actionLog:actionLog,gameNumber:gameNumber
+  };
+  try { localStorage.setItem(STORAGE_KEY,JSON.stringify(state)); storageReady=true; }
+  catch (_error) { storageReady=false; }
+}
+function loadGame() {
+  try {
+    const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;
+    const state=JSON.parse(raw);if(!state||state.version!==1)return;
+    if(Array.isArray(state.completed)&&state.completed.length===5)completed.splice(0,5,...state.completed.map(Boolean));
+    if(Number.isInteger(state.currentStage))currentStage=Math.max(0,Math.min(5,state.currentStage));
+    if(Number.isInteger(state.unlockedThrough))unlockedThrough=Math.max(0,Math.min(5,state.unlockedThrough));
+    if(Array.isArray(state.routeChoices)&&state.routeChoices.length===5)routeChoices=state.routeChoices.map(function(value){return value===0||value===1?value:null;});
+    if(Number.isInteger(state.routeProgress))routeProgress=Math.max(0,Math.min(10,state.routeProgress));
+    if(Array.isArray(state.placedTiles)&&state.placedTiles.length===4)placedTiles=state.placedTiles.map(function(value){return Number.isInteger(value)&&value>=0&&value<GAME_CONFIG.puzzleWords.length?value:null;});
+    if(Number.isInteger(state.selectedTile))selectedTile=state.selectedTile;
+    if(Array.isArray(state.puzzleTileOrder)&&state.puzzleTileOrder.length===GAME_CONFIG.puzzleWords.length)puzzleTileOrder=state.puzzleTileOrder;
+    if(Array.isArray(state.doorChoiceOrder)){
+      const restored=state.doorChoiceOrder.map(function(id){return GAME_CONFIG.doorChoices.find(function(choice){return choice.id===id;});}).filter(Boolean);
+      if(restored.length===GAME_CONFIG.doorChoices.length)doorChoiceOrder=restored;
+    }
+    if(Array.isArray(state.matchDeck))matchDeck=state.matchDeck;
+    if(Array.isArray(state.openCards)&&state.openCards.length<2)openCards=state.openCards;
+    if(Array.isArray(state.matchedIds))matchedIds=state.matchedIds;
+    if(Number.isInteger(state.catchCount))catchCount=Math.max(0,Math.min(GAME_CONFIG.catchGoal,state.catchCount));
+    if(Number.isInteger(state.catchTimeLeft))catchTimeLeft=Math.max(0,Math.min(GAME_CONFIG.catchSeconds,state.catchTimeLeft));
+    catchStarted=Boolean(state.catchStarted);
+    if(Number.isInteger(state.doorProgress))doorProgress=Math.max(0,Math.min(GAME_CONFIG.doorSequence.length,state.doorProgress));
+    noteIsOpen=Boolean(state.noteIsOpen);
+    if(Array.isArray(state.actionLog))actionLog=state.actionLog;
+    if(Number.isInteger(state.gameNumber)&&state.gameNumber>0)gameNumber=state.gameNumber;
+    if(currentStage===2&&matchedIds.length===GAME_CONFIG.matchingPairs.length){completed[2]=true;unlockedThrough=Math.max(unlockedThrough,3);currentStage=3;routeProgress=Math.max(routeProgress,6);}
+    if(currentStage===3&&catchCount>=GAME_CONFIG.catchGoal){completed[3]=true;unlockedThrough=Math.max(unlockedThrough,4);currentStage=4;routeProgress=Math.max(routeProgress,8);}
+    if(currentStage===4&&doorProgress>=GAME_CONFIG.doorSequence.length){completed[4]=true;unlockedThrough=5;currentStage=5;routeProgress=10;}
+    storageReady=true;
+  } catch (_error) { storageReady=false; }
+}
+function recordInteraction(stage,prompt,answer,result,detail) {
+  actionLog.push({run:gameNumber,stage:stage,prompt:String(prompt),answer:String(answer),result:result||"",detail:detail||"",time:new Date().toISOString()});
+  saveGame();
+}
+function makeWhatsAppMessage() {
+  const lines=["🌸 Sana Giden Yol — cevap ve seçim kaydı",""];
+  if(!actionLog.length)lines.push("Henüz kaydedilmiş bir cevap yok.");
+  else actionLog.forEach(function(entry,index){
+    lines.push((index+1)+". Oyun "+entry.run+" · "+entry.stage);
+    if(entry.time)lines.push("Zaman: "+new Date(entry.time).toLocaleString("tr-TR"));
+    lines.push("Soru/etkileşim: "+entry.prompt);
+    lines.push("Cevap/seçim: "+entry.answer);
+    if(entry.result)lines.push("Sonuç: "+entry.result);
+    if(entry.detail)lines.push("Not: "+entry.detail);
+    lines.push("");
+  });
+  return lines.join("\n");
+}
+function updateScene() {
+  world.dataset.light = String(currentStage >= 5 ? 5 : currentStage);
+  $("#progressCount").textContent = String(completed.filter(Boolean).length);
+  $("#journeyFill").style.width = completed.filter(Boolean).length / 5 * 84 + "%";
+  document.querySelectorAll(".journey-stop").forEach(function (button,index) {
+    button.setAttribute("aria-current",index === currentStage ? "step" : "false");
+    button.classList.toggle("is-done",completed[index]);
+    button.disabled = index > unlockedThrough;
+    button.querySelector(".dot").textContent = completed[index] ? "✓" : String(index+1);
+  });
+}
+function updateTrail() {
+  const map=$("#trailMap"),traveler=$("#traveler");
+  traveler.style.left=(4+Math.min(10,routeProgress)*9.1)+"%";
+  map.dataset.light=String(currentStage>=5?5:currentStage);
+  traveler.classList.remove("is-walking"); void traveler.offsetWidth; traveler.classList.add("is-walking");
+  window.setTimeout(function(){traveler.classList.remove("is-walking");},1600);
+  const caption=$("#trailCaption");
+  if(currentStage===5) caption.textContent="Gezginimiz gün batımına ulaştı; patikanın bütün ışıkları yandı.";
+  else if(routeChoices[currentStage]!==null) caption.textContent=ROUTE_CHOICES[currentStage].options[routeChoices[currentStage]].echo;
+  else caption.textContent="Gezginimiz "+STAGES[currentStage].title+" bölümünde yol ayrımına geldi.";
+}
+function makeNav() {
+  const nav = $("#journey"), fill = $("#journeyFill");
+  STAGES.forEach(function (stage,index) {
+    const button = document.createElement("button");
+    button.type = "button"; button.className = "journey-stop";
+    button.setAttribute("aria-label",(index+1)+". bölüm: "+stage.name);
+    button.innerHTML = '<span class="dot">'+(index+1)+'</span><span class="stop-name">'+escapeHTML(stage.name)+'</span>';
+    button.addEventListener("click",function(){if(index<=unlockedThrough){currentStage=index;render();}});
+    nav.appendChild(button);
+  });
+  nav.appendChild(fill);
+}
+function setStageHeading() {
+  if (currentStage === 5) {
+    $("#eyebrow").textContent = "YOLUN SONUNDA GÜZEL BİR ŞEY VAR";
+    $("#pageTitle").textContent = "Bütün ışıklar senin için…";
+    $("#pageSubtitle").textContent = "Karanlık geride kaldı. Şimdi gün batımının tadını çıkar.";
+    $("#chapterIcon").textContent = "🌸";
+    $("#chapterTitle").textContent = "Şakayıklar ve Gün Batımı";
+    $("#chapterSub").textContent = "Yolun sonu, sana yazılmış küçük bir not.";
+    $("#chapterTag").textContent = "MUTLU SON";
+    $("#footerText").textContent = "Bu hikâyenin en güzel yanı, başrolünde senin olman.";
+  } else {
+    const stage = STAGES[currentStage];
+    $("#eyebrow").textContent = stage.eyebrow; $("#pageTitle").textContent = stage.heading;
+    $("#pageSubtitle").textContent = stage.copy; $("#chapterIcon").textContent = stage.icon;
+    $("#chapterTitle").textContent = stage.title; $("#chapterSub").textContent = stage.sub;
+    $("#chapterTag").textContent = (currentStage+1)+". BÖLÜM";
+    $("#footerText").textContent = "Yavaşça ilerle. Bu yolun her ışığı senin için.";
+  }
+}
+function render() {
+  clearCatchTimers(); setStageHeading(); updateScene(); updateTrail();
+  if(currentStage<5&&routeChoices[currentStage]===null){renderStoryChoice();saveGame();return;}
+  if(currentStage===0) renderQuestion();
+  else if(currentStage===1) renderPuzzle();
+  else if(currentStage===2) renderMatching();
+  else if(currentStage===3) renderCatch();
+  else if(currentStage===4) renderDoor();
+  else renderFinale();
+  if(currentStage<5) appendChoiceEcho();
+  saveGame();
+}
+function renderStoryChoice() {
+  const chapter=ROUTE_CHOICES[currentStage];
+  const options=chapter.options.map(function(option,index){
+    return '<button type="button" class="story-option" data-route-choice="'+index+'"><b>'+(index===0?"YOL A":"YOL B")+'</b><span>'+escapeHTML(option.label)+'</span></button>';
+  }).join("");
+  content.innerHTML='<div class="story-choice"><div class="choice-scene-icon" aria-hidden="true">👩🏻</div>'+
+    '<h3>Yol ayrımında bir seçim</h3><p>'+escapeHTML(chapter.prompt)+'</p>'+
+    '<div class="story-options">'+options+'</div><p class="section-note">Her tercih gezginin hikâyesine küçük bir iz bırakacak.</p></div>';
+  content.querySelectorAll("[data-route-choice]").forEach(function(button){
+    button.addEventListener("click",function(){
+      const choiceIndex=Number(button.dataset.routeChoice),choice=chapter.options[choiceIndex];
+      recordInteraction((currentStage+1)+". bölüm · Yol seçimi",chapter.prompt,choice.label,"Seçildi",choice.echo);
+      routeChoices[currentStage]=choiceIndex;
+      routeProgress=Math.max(routeProgress,currentStage*2+1);
+      render();
+    });
+  });
+}
+function appendChoiceEcho() {
+  const selection=ROUTE_CHOICES[currentStage].options[routeChoices[currentStage]];
+  const echo=document.createElement("div");echo.className="choice-echo";
+  echo.innerHTML='<span>'+escapeHTML(selection.echo)+'</span><button type="button">Seçimi değiştir</button>';
+  echo.querySelector("button").addEventListener("click",function(){
+    routeChoices[currentStage]=null;render();
+  });
+  content.prepend(echo);
+}
+function completeStage(message) {
+  const finished = currentStage;
+  completed[finished] = true; unlockedThrough = Math.max(unlockedThrough,Math.min(5,finished+1));
+  routeProgress=Math.max(routeProgress,(finished+1)*2);
+  currentStage = finished < 4 ? finished+1 : 5;
+  render();
+  if(message) {
+    const live = document.createElement("div"); live.className="sr-only";
+    live.setAttribute("aria-live","polite"); live.textContent=message; document.body.appendChild(live);
+    window.setTimeout(function(){live.remove();},1300);
+  }
+  if(currentStage===5) startPetals();
+}
+function renderQuestion() {
+  content.innerHTML = '<div class="question-box"><div class="memory-illustration" aria-hidden="true">🕯️</div>'+
+    '<p class="prompt">'+escapeHTML(GAME_CONFIG.question)+'</p><p class="hint">'+escapeHTML(GAME_CONFIG.hint)+'</p>'+
+    '<form class="answer-row" id="answerForm"><label class="sr-only" for="answerInput">Cevabın</label>'+
+    '<input class="answer-input" id="answerInput" name="answer" type="text" autocomplete="off" placeholder="Aklına gelen cevabı yaz…" required>'+
+    '<button class="primary" type="submit">Feneri yak <span aria-hidden="true">↗</span></button></form>'+
+    '<div class="feedback" id="answerFeedback" aria-live="polite"></div></div>';
+  $("#answerForm").addEventListener("submit",function(event){
+    event.preventDefault();
+    const answerText=$("#answerInput").value.trim(),entered=normalizeAnswer(answerText);
+    const accepted=GAME_CONFIG.acceptedAnswers.some(function(answer){return normalizeAnswer(answer)===entered;});
+    recordInteraction("1. bölüm · Sönük Fener",GAME_CONFIG.question,answerText,accepted?"Doğru cevap":"Tekrar dene",accepted?"Fener yandı.":"Cevap eşleşmedi.");
+    if(accepted) completeStage("Fener yandı. İlk ışık açıldı.");
+    else {
+      const feedback=$("#answerFeedback"); feedback.textContent=GAME_CONFIG.wrongAnswer; feedback.classList.add("is-error");
+      $("#answerInput").classList.remove("shake"); void $("#answerInput").offsetWidth; $("#answerInput").classList.add("shake");
+    }
+  });
+}
+function renderPuzzle() {
+  const placed=new Set(placedTiles.filter(function(value){return value!==null;}));
+  const slots=placedTiles.map(function(tile,index){
+    const label=tile===null?"Taş "+(index+1)+" için boş yer":"Taşı kaldır: "+GAME_CONFIG.puzzleWords[tile];
+    const tileHTML=tile===null?'<span aria-hidden="true">＋</span>':'<span class="stone">'+escapeHTML(GAME_CONFIG.puzzleWords[tile])+'</span>';
+    return '<button type="button" class="bridge-slot'+(tile===null?"":" has-tile")+'" data-slot="'+index+'" data-number="'+(index+1)+'" aria-label="'+escapeHTML(label)+'">'+tileHTML+'</button>';
+  }).join("");
+  const bank=puzzleTileOrder.map(function(index){
+    const word=GAME_CONFIG.puzzleWords[index];
+    if(placed.has(index)) return "";
+    return '<button type="button" draggable="true" class="tile-button'+(selectedTile===index?" is-selected":"")+'" data-tile="'+index+'" aria-pressed="'+(selectedTile===index)+'"><span class="stone">'+escapeHTML(word)+'</span></button>';
+  }).join("");
+  content.innerHTML='<div class="puzzle-wrap"><p class="puzzle-instruction">Taşları tıklayıp boşluklara yerleştir ya da sürükle. Cümleyi tamamla:</p>'+
+    '<div class="bridge-slots" id="bridgeSlots">'+slots+'</div><div class="tile-bank" id="tileBank">'+bank+'</div>'+
+    '<div class="feedback" id="puzzleFeedback" aria-live="polite"></div><div class="stage-actions">'+
+    '<button class="primary" id="checkPuzzle" type="button">Köprüyü tamamla</button><button class="secondary" id="resetPuzzle" type="button">Taşları sıfırla</button></div></div>';
+  content.querySelectorAll("[data-tile]").forEach(function(button){
+    button.addEventListener("click",function(){
+      const tile=Number(button.dataset.tile); selectedTile=selectedTile===tile?null:tile; saveGame(); renderPuzzle();
+      const selected=content.querySelector('[data-tile="'+selectedTile+'"]'); if(selected) selected.focus({preventScroll:true});
+    });
+    button.addEventListener("dragstart",function(event){event.dataTransfer.setData("text/plain",button.dataset.tile);event.dataTransfer.effectAllowed="move";});
+  });
+  content.querySelectorAll("[data-slot]").forEach(function(slot){
+    slot.addEventListener("click",function(){
+      const index=Number(slot.dataset.slot);
+      if(selectedTile!==null){const old=placedTiles.indexOf(selectedTile);if(old>=0)placedTiles[old]=placedTiles[index];placedTiles[index]=selectedTile;selectedTile=null;}
+      else if(placedTiles[index]!==null) placedTiles[index]=null;
+      saveGame();
+      renderPuzzle();
+    });
+    slot.addEventListener("dragover",function(event){event.preventDefault();slot.classList.add("is-over");});
+    slot.addEventListener("dragleave",function(){slot.classList.remove("is-over");});
+    slot.addEventListener("drop",function(event){
+      event.preventDefault();slot.classList.remove("is-over");
+      const tile=Number(event.dataTransfer.getData("text/plain"));if(!Number.isInteger(tile)||tile<0||tile>=GAME_CONFIG.puzzleWords.length)return;
+      const index=Number(slot.dataset.slot),old=placedTiles.indexOf(tile);if(old>=0)placedTiles[old]=placedTiles[index];
+      placedTiles[index]=tile;selectedTile=null;saveGame();renderPuzzle();
+    });
+  });
+  $("#resetPuzzle").addEventListener("click",function(){placedTiles=GAME_CONFIG.puzzleWords.map(function(){return null;});selectedTile=null;saveGame();renderPuzzle();});
+  $("#checkPuzzle").addEventListener("click",function(){
+    const feedback=$("#puzzleFeedback");
+    const answer=placedTiles.map(function(tile){return tile===null?"(boş)":GAME_CONFIG.puzzleWords[tile];}).join(" / ");
+    if(placedTiles.some(function(tile){return tile===null;})){recordInteraction("2. bölüm · Kırık Köprü","Taşları doğru sıraya koy",answer,"Eksik taş var");feedback.textContent="Önce dört taşı da yerine yerleştir.";feedback.classList.add("is-error");return;}
+    const correct=placedTiles.every(function(tile,index){return tile===index;});
+    recordInteraction("2. bölüm · Kırık Köprü","Taşları doğru sıraya koy",answer,correct?"Doğru sıra":"Sıra karışık");
+    if(correct) completeStage("Köprü tamamlandı. Patika biraz daha aydınlandı.");
+    else {feedback.textContent="Cümle biraz karıştı. Taşların yerini değiştirip yeniden dene.";feedback.classList.add("is-error");}
+  });
+}
+function shuffle(items) {
+  const result=items.slice();
+  for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const temp=result[i];result[i]=result[j];result[j]=temp;}
+  return result;
+}
+function renderMatching() {
+  if(!matchDeck.length){
+    const deck=[]; GAME_CONFIG.matchingPairs.forEach(function(pair){deck.push({id:pair.id,symbol:pair.symbol,name:pair.name});deck.push({id:pair.id,symbol:pair.symbol,name:pair.name});});
+    matchDeck=shuffle(deck);
+  }
+  const cards=matchDeck.map(function(card,index){
+    const isOpen=openCards.indexOf(index)>=0||matchedIds.indexOf(card.id)>=0,isMatched=matchedIds.indexOf(card.id)>=0;
+    return '<button type="button" class="memory-card'+(isOpen?" is-open":"")+(isMatched?" is-matched":"")+'" data-card="'+index+'" aria-label="'+(isOpen?escapeHTML(card.name):"Kapalı anı kartı")+'" aria-pressed="'+isOpen+'" '+(isMatched||matchBusy?"disabled":"")+'><span class="card-symbol">'+(isOpen?escapeHTML(card.symbol):"✦")+'</span></button>';
+  }).join("");
+  content.innerHTML='<div class="match-wrap"><p class="match-status" id="matchStatus" aria-live="polite">Eşleşen çift: <strong>'+matchedIds.length+'</strong> / '+GAME_CONFIG.matchingPairs.length+'</p>'+
+    '<div class="match-grid" aria-label="Anı eşleştirme kartları">'+cards+'</div><p class="section-note">İki karta dokun. Aynı simgeler eşleşince sis biraz daha dağılacak.</p></div>';
+  content.querySelectorAll("[data-card]").forEach(function(button){button.addEventListener("click",function(){chooseCard(Number(button.dataset.card));});});
+}
+function chooseCard(index) {
+  if(matchBusy||openCards.indexOf(index)>=0||matchedIds.indexOf(matchDeck[index].id)>=0)return;
+  const selected=matchDeck[index];
+  openCards.push(index);
+  recordInteraction("3. bölüm · Sisli Dallar","Açılan anı kartı",selected.name+" "+selected.symbol,"Kart seçildi");
+  renderMatching();
+  if(openCards.length===2){
+    const first=matchDeck[openCards[0]],second=matchDeck[openCards[1]];
+    if(first.id===second.id){
+      recordInteraction("3. bölüm · Sisli Dallar","İki kartı eşleştir",first.name+" + "+second.name,"Eşleşti");
+      matchedIds.push(first.id);openCards=[];
+      saveGame();
+      if(matchedIds.length===GAME_CONFIG.matchingPairs.length)window.setTimeout(function(){completeStage("Bütün anı kartları eşleşti. Sis dağıldı.");},450);
+      else renderMatching();
+    }else{
+      recordInteraction("3. bölüm · Sisli Dallar","İki kartı eşleştir",first.name+" + "+second.name,"Eşleşmedi");
+      matchBusy=true;saveGame();window.setTimeout(function(){openCards=[];matchBusy=false;renderMatching();saveGame();},720);
+    }
+  }
+}
+function clearCatchTimers() {
+  if(catchTick){window.clearInterval(catchTick);catchTick=null;}
+  if(budSpawnTick){window.clearInterval(budSpawnTick);budSpawnTick=null;}
+  catchActive=false;
+}
+function renderCatch() {
+  content.innerHTML='<div class="catch-wrap"><div class="catch-top"><div class="catch-stat"><strong id="catchScore">'+catchCount+'</strong><span>/ '+GAME_CONFIG.catchGoal+' tomurcuk</span></div>'+
+    '<div class="catch-stat">Kalan süre <strong id="catchTimer">'+catchTimeLeft+'</strong><span>sn</span></div></div>'+
+    '<div class="catch-board" id="catchBoard"><div class="catch-hint" id="catchHint">'+(catchStarted?"Hazırsan devam et; ışıklar seni bekliyor.":"Hazır olduğunda başla.<br>Tomurcuklara dokunup onları topla.")+'</div></div>'+
+    '<div class="timer-track" aria-label="Kalan süre"><div class="timer-fill" id="timerFill" style="width:'+(catchTimeLeft/GAME_CONFIG.catchSeconds*100)+'%"></div></div>'+
+    '<div class="feedback" id="catchFeedback" aria-live="polite"></div><div class="stage-actions" id="catchActions">'+
+    (!catchStarted||catchTimeLeft<=0?'<button class="primary" id="startCatch" type="button">'+(catchStarted?"Yeniden dene":"Işıkları yakala")+'</button>':"")+'</div></div>';
+  if(catchStarted&&catchTimeLeft>0)startCatch(false,false);
+  const startButton=$("#startCatch");if(startButton)startButton.addEventListener("click",function(){startCatch(catchStarted,true);});
+  updateCatchUI();
+}
+function spawnBud() {
+  if(!catchActive)return;
+  const board=$("#catchBoard");if(!board||board.querySelectorAll(".bud").length>=4)return;
+  const bud=document.createElement("button"),thisId=++budId;
+  bud.type="button";bud.className="bud";bud.dataset.bud=String(thisId);bud.setAttribute("aria-label","Şakayık tomurcuğunu topla");
+  bud.textContent=Math.random()>.25?"🌸":"✨";
+  bud.style.left=(5+Math.random()*83)+"%";bud.style.top=(8+Math.random()*68)+"%";board.appendChild(bud);
+  window.setTimeout(function(){if(bud.isConnected)bud.remove();},2600);
+  bud.addEventListener("click",function(){
+    if(!catchActive||!bud.isConnected)return;
+    bud.remove();catchCount++;updateCatchUI();
+    recordInteraction("4. bölüm · Işık Kıvılcımları","Şakayık tomurcuğu toplama",catchCount+". tomurcuk","Toplandı");
+    if(catchCount>=GAME_CONFIG.catchGoal){clearCatchTimers();completeStage("Bütün kıvılcımlar toplandı. Gün batımı göründü.");}
+  });
+}
+function updateCatchUI() {
+  const score=$("#catchScore"),timer=$("#catchTimer"),fill=$("#timerFill");
+  if(score)score.textContent=String(catchCount);if(timer)timer.textContent=String(catchTimeLeft);
+  if(fill)fill.style.width=Math.max(0,catchTimeLeft/GAME_CONFIG.catchSeconds*100)+"%";
+  const hint=$("#catchHint");if(hint&&catchActive)hint.style.display="none";
+  if(hint&&catchTimeLeft<=0)hint.style.display="grid";
+  if(hint&&catchCount>=GAME_CONFIG.catchGoal)hint.style.display="none";
+  if(catchTimeLeft<=0&&catchCount<GAME_CONFIG.catchGoal){
+    const feedback=$("#catchFeedback");if(feedback){feedback.textContent="Biraz daha deneyebilirsin; topladıkların sende kalıyor.";feedback.classList.add("is-error");}
+  }
+}
+function startCatch(reset,logStart) {
+  if(catchActive)return;
+  if(reset){catchCount=0;catchTimeLeft=GAME_CONFIG.catchSeconds;}
+  catchStarted=true;catchActive=true;
+  if(logStart!==false)recordInteraction("4. bölüm · Işık Kıvılcımları","Süreli toplama turu",reset?"Yeniden dene":"Başlat","Tur başladı");
+  const actions=$("#catchActions");if(actions)actions.innerHTML="";
+  const hint=$("#catchHint");if(hint)hint.style.display="none";
+  updateCatchUI();spawnBud();budSpawnTick=window.setInterval(spawnBud,550);
+  catchTick=window.setInterval(function(){
+    catchTimeLeft--;updateCatchUI();saveGame();
+    if(catchTimeLeft<=0){
+      recordInteraction("4. bölüm · Işık Kıvılcımları","Süre",GAME_CONFIG.catchSeconds+" saniye","Süre doldu");
+      clearCatchTimers();
+      const row=$("#catchActions");
+      if(row){row.innerHTML='<button class="primary" id="startCatch" type="button">Yeniden dene</button>';$("#startCatch").addEventListener("click",function(){startCatch(true,true);});}
+    }
+  },1000);
+}
+function renderDoor() {
+  const choices=doorChoiceOrder.map(function(choice){
+    const picked=GAME_CONFIG.doorSequence.slice(0,doorProgress).indexOf(choice.id)>=0;
+    return '<button class="choice-button'+(picked?" is-picked":"")+'" type="button" data-choice="'+escapeHTML(choice.id)+'" '+(picked?"disabled":"")+'>'+escapeHTML(choice.label)+'</button>';
+  }).join("");
+  const steps=GAME_CONFIG.doorSequence.map(function(_key,index){
+    return '<span class="sequence-step'+(index<doorProgress?" is-done":"")+'">'+(index<doorProgress?"✓":String(index+1))+'</span>';
+  }).join("");
+  content.innerHTML='<div class="door-wrap"><div class="door-art'+(doorProgress>=GAME_CONFIG.doorSequence.length?" is-open":"")+'" aria-hidden="true">'+
+    (doorProgress>=GAME_CONFIG.doorSequence.length?"✧":"🔒")+'</div><p class="door-prompt">Güzel şeyleri sırasıyla hatırla…</p>'+
+    '<div class="sequence-progress" aria-label="Doğru seçim sayısı">'+steps+'</div><div class="door-choices">'+choices+'</div>'+
+    '<div class="feedback" id="doorFeedback" aria-live="polite">Bir seçim yaparak başla.</div></div>';
+  content.querySelectorAll("[data-choice]").forEach(function(button){
+    button.addEventListener("click",function(){
+      const choice=GAME_CONFIG.doorChoices.find(function(item){return item.id===button.dataset.choice;});
+      const correct=button.dataset.choice===GAME_CONFIG.doorSequence[doorProgress];
+      recordInteraction("5. bölüm · Kapı Kilidi","Sıradaki güzel şey",choice?choice.label:button.dataset.choice,correct?"Doğru seçim":"Yanlış seçim");
+      if(correct){
+        doorProgress++;
+        saveGame();
+        if(doorProgress===GAME_CONFIG.doorSequence.length)completeStage("Kapı açıldı. Hikâye gün batımında sona eriyor.");
+        else{renderDoor();$("#doorFeedback").textContent="Güzel… sıradaki ışığı seç.";}
+      }else{
+        doorProgress=0;saveGame();renderDoor();$("#doorFeedback").textContent="Kapı nazikçe yeniden kilitlendi. Bir daha düşün.";
+        $("#doorFeedback").classList.add("is-error");content.querySelector(".door-art").classList.add("shake");
+      }
+    });
+  });
+}
+function renderFinale() {
+  const recap=ROUTE_CHOICES.map(function(chapter,index){
+    const selected=routeChoices[index];
+    return selected===null?"":'<span>'+(index+1)+". "+escapeHTML(chapter.options[selected].label)+'</span>';
+  }).join("");
+  const whatsappHref="https://wa.me/"+GAME_CONFIG.whatsappNumber+"?text="+encodeURIComponent(makeWhatsAppMessage());
+  const recordStatus=actionLog.length+" cevap ve seçim bu cihazda "+(storageReady?"saklanıyor.":"bu oturum boyunca tutuluyor.");
+  content.innerHTML='<div class="finale"><div class="finale-art" aria-hidden="true"><span class="finale-sun"></span><span class="peony left">🌸</span><span class="peony center">🌺</span><span class="peony right">🌸</span></div>'+
+    '<h2>'+escapeHTML(GAME_CONFIG.finalTitle)+'</h2><p class="finale-copy">'+escapeHTML(GAME_CONFIG.finalMessage)+'</p>'+
+    (recap?'<div class="final-recap" aria-label="Gezginin yol seçimleri">'+recap+'</div>':"")+
+    '<button class="soft-button note-toggle" id="noteToggle" type="button" aria-expanded="'+noteIsOpen+'">'+(noteIsOpen?"Notu Sakla":"Sürpriz Notu Aç")+' <span aria-hidden="true">♡</span></button>'+
+    (noteIsOpen?'<div class="surprise-note" id="surpriseNote">'+escapeHTML(GAME_CONFIG.surpriseNote)+'</div>':"")+
+    '<p class="record-note">'+escapeHTML(recordStatus)+' WhatsApp açılınca kişiyi seçip Gönder’e dokun.</p>'+
+    '<div class="stage-actions final-actions"><a class="whatsapp-button" id="shareWhatsApp" href="'+escapeHTML(whatsappHref)+'" target="_blank" rel="noopener noreferrer">WhatsApp’ta Gönder ↗</a><button class="primary" id="restartGame" type="button">Baştan Oyna <span aria-hidden="true">↻</span></button></div></div>';
+  $("#noteToggle").addEventListener("click",function(){noteIsOpen=!noteIsOpen;recordInteraction("Final","Sürpriz notu",noteIsOpen?"Açıldı":"Kapatıldı",noteIsOpen?"Görüntülendi":"Gizlendi");renderFinale();$("#noteToggle").focus({preventScroll:true});});
+  $("#restartGame").addEventListener("click",restartGame);
+}
+function startPetals() {
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  let spawned=0;
+  const petalTimer=window.setInterval(function(){
+    if(currentStage!==5||spawned>=24){window.clearInterval(petalTimer);return;}
+    spawned++;const petal=document.createElement("span");petal.className="petal";
+    petal.textContent=["✿","❀","✧"][Math.floor(Math.random()*3)];
+    petal.style.left=Math.random()*100+"vw";petal.style.fontSize=(11+Math.random()*17)+"px";
+    petal.style.setProperty("--drift",(Math.random()*140-70)+"px");petal.style.animationDuration=(5+Math.random()*5)+"s";
+    document.body.appendChild(petal);window.setTimeout(function(){petal.remove();},10500);
+  },240);
+}
+function restartGame() {
+  recordInteraction("Oyun","Yeni oyun başlat","Baştan Oyna","Önceki kayıtlar korundu");
+  gameNumber++;
+  clearCatchTimers();completed.fill(false);currentStage=0;unlockedThrough=0;
+  routeChoices=[null,null,null,null,null];routeProgress=0;
+  placedTiles=GAME_CONFIG.puzzleWords.map(function(){return null;});selectedTile=null;
+  puzzleTileOrder=shuffle(GAME_CONFIG.puzzleWords.map(function(_word,index){return index;}));
+  doorChoiceOrder=shuffle(GAME_CONFIG.doorChoices.slice());
+  matchDeck=[];openCards=[];matchedIds=[];matchBusy=false;
+  catchCount=0;catchTimeLeft=GAME_CONFIG.catchSeconds;catchStarted=false;
+  doorProgress=0;noteIsOpen=false;document.querySelectorAll(".petal").forEach(function(petal){petal.remove();});
+  render();
+}
+function makeFireflies() {
+  const holder=$("#fireflies");
+  for(let i=0;i<14;i++){
+    const fly=document.createElement("span");fly.className="firefly";
+    fly.style.left=(5+Math.random()*90)+"%";fly.style.top=(13+Math.random()*70)+"%";
+    fly.style.animationDelay=Math.random()*4+"s";fly.style.animationDuration=3+Math.random()*4+"s";
+    holder.appendChild(fly);
+  }
+}
+loadGame();makeNav();makeFireflies();render();
+</script>
+</body>
+</html>
